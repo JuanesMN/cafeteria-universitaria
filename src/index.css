@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #183c35;
+  background: #edf3f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #c9582e;
+  outline-offset: 4px;
+}
+h1, h2, p { margin: 0; }

@@ -1,0 +1,6 @@
+[
+  { "id": "plato_01", "plato": "Bandeja de pollo a la plancha", "precio": 12000, "disponible": true },
+  { "id": "plato_02", "plato": "Almuerzo con carne", "precio": 14000, "disponible": true },
+  { "id": "plato_03", "plato": "Bandeja vegetariana", "precio": 10000, "disponible": true },
+  { "id": "plato_04", "plato": "Arroz con pollo", "precio": 11000, "disponible": false }
+]

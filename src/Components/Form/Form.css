@@ -1,0 +1,11 @@
+.formulario, .estudiante {
+  background: white; border: 1px solid #cbd5e1;
+  border-radius: 8px; padding: 18px; margin: 14px 0;
+}
+.formulario { display: grid; gap: 12px; }
+label { display: grid; gap: 4px; font-weight: bold; }
+input, select, button { font: inherit; padding: 8px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+button { cursor: pointer; border: 0; border-radius: 5px;
+  color: white; background: #175b91; }
+button:disabled { opacity: 0.6; cursor: default; }

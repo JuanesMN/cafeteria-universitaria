@@ -1,0 +1,41 @@
+// PROPUESTA PARA LA PRÁCTICA. Este archivo no publica las reglas.
+// Lectura pública de menú y creación de pedidos hasta el 10/12/2026 (UTC).
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function practicaVigente() {
+      return request.time < timestamp.date(2026, 12, 10);
+    }
+
+    match /menu_dia/{platoId} {
+      allow read: if practicaVigente();
+      allow write: if false;
+    }
+
+    match /pedidos/{pedidoId} {
+      allow create: if practicaVigente()
+        && request.resource.data.keys().hasAll([
+          'platos seleccionados', 'precio', 'cliente', 'cantidad', 'total'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'platos seleccionados', 'precio', 'cliente', 'cantidad', 'total'
+        ])
+        && request.resource.data['platos seleccionados'] is string
+        && request.resource.data['platos seleccionados'].size() > 0
+        && request.resource.data.cliente is string
+        && request.resource.data.cliente.size() > 0
+        && request.resource.data.precio is number
+        && request.resource.data.precio >= 0
+        && request.resource.data.cantidad is int
+        && request.resource.data.cantidad > 0
+        && request.resource.data.total is number
+        && request.resource.data.total >= 0
+        && request.resource.data.total >=
+          request.resource.data.precio * request.resource.data.cantidad - 0.01
+        && request.resource.data.total <=
+          request.resource.data.precio * request.resource.data.cantidad + 0.01;
+      allow read, update, delete: if false;
+    }
+  }
+}
